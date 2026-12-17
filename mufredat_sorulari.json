@@ -1,0 +1,694 @@
+{
+  "meb": {
+    "9": {
+      "Theme 1: School Life & Education": [
+        {
+          "tip": "bosluk",
+          "kelime": "compulsory",
+          "tur": "adjective (sıfat)",
+          "anlam": "zorunlu, mecburi",
+          "soru": "In Türkiye, primary and secondary education is _______ for all children.",
+          "secenekler": ["optional", "compulsory", "temporary", "invisible"],
+          "dogru_index": 1,
+          "ipucu": "Zorunlu eğitim anlamına gelen sıfat."
+        }
+      ],
+      "Theme 3: Personal Life & Well-Being": [
+        {
+          "tip": "bosluk",
+          "kelime": "sedentary",
+          "tur": "adjective (sıfat)",
+          "anlam": "hareketsiz, masa başı",
+          "soru": "Spending too much time playing games without exercise leads to a _______ lifestyle.",
+          "secenekler": ["nutritious", "sedentary", "energetic", "flexible"],
+          "dogru_index": 1,
+          "ipucu": "Uzun süre oturarak geçirilen hareketsiz yaşam tarzı."
+        }
+      ]
+    },
+    "10": {
+      "Theme 3: Personal Life & Well-Being": [
+        {
+          "tip": "bosluk",
+          "kelime": "resilience",
+          "tur": "noun (isim)",
+          "anlam": "psikolojik dayanıklılık, çabuk toparlanma",
+          "soru": "Emotional _______ helps teenagers cope with exam stress effectively.",
+          "secenekler": ["hesitation", "resilience", "isolation", "negligence"],
+          "dogru_index": 1,
+          "ipucu": "Zorluklar karşısında yılmama ve çabuk toparlanma gücü."
+        }
+      ]
+    },
+    "11": {
+      "Theme 3: Personal Life & Well-Being": [
+        {
+          "tip": "bosluk",
+          "kelime": "burnout",
+          "tur": "noun (isim)",
+          "anlam": "tükenmişlik sendromu",
+          "soru": "Studying without taking regular breaks can eventually cause mental _______.",
+          "secenekler": ["achievement", "burnout", "curiosity", "prosperity"],
+          "dogru_index": 1,
+          "ipucu": "Aşırı stres ve yorgunluk sonucu ortaya çıkan tükenmişlik durumu."
+        }
+      ]
+    },
+    "12": {
+      "Unit 3: Human Rights": [
+        {
+          "tip": "bosluk",
+          "kelime": "conscience",
+          "tur": "noun (isim)",
+          "anlam": "vicdan",
+          "soru": "All human beings are born free and equal in dignity and _______.",
+          "secenekler": ["prejudice", "conscience", "inequality", "complaint"],
+          "dogru_index": 1,
+          "ipucu": "İnsan Hakları Evrensel Beyannamesi'nin 1. maddesinde geçen kavram."
+        }
+      ],
+      "Unit 4: Coming Soon": [
+        {
+          "tip": "bosluk",
+          "kelime": "artificial intelligence",
+          "tur": "noun phrase (isim tamlaması)",
+          "anlam": "yapay zeka",
+          "soru": "Edge _______ allows smart boards to analyze data locally without internet.",
+          "secenekler": ["artificial intelligence", "fossil fuel", "natural disaster", "handicraft"],
+          "dogru_index": 0,
+          "ipucu": "İnsan zekasını taklit eden bilgisayar sistemleri."
+        }
+      ]
+    }
+  },
+  "ydt": {
+    "Session 4 - Part 1 (A-C)": [
+      {
+        "tip": "bosluk",
+        "kelime": "accumulate",
+        "tur": "verb (fiil)",
+        "anlam": "biriktirmek, birikmek",
+        "soru": "Investigators haven't _______ enough evidence to blame him yet.",
+        "secenekler": ["abandoned", "accumulated", "assassinated", "arranged"],
+        "dogru_index": 1,
+        "ipucu": "Zamanla toplamak, yığmak, biriktirmek."
+      },
+      {
+        "tip": "turkce",
+        "kelime": "apparent",
+        "tur": "adjective (sıfat)",
+        "anlam": "bariz, aşikar",
+        "soru": "‘apparent’ kelimesinin Türkçe karşılığı aşağıdakilerden hangisidir?",
+        "secenekler": ["amaçsız", "bariz, aşikar", "yapışkan, yapıştırıcı", "suda yaşayan"],
+        "dogru_index": 1,
+        "ipucu": "Örnek: An elderly man was attacked and beaten by young gangsters, for no apparent reason."
+      },
+      {
+        "tip": "bosluk",
+        "kelime": "anticipation",
+        "tur": "noun (isim)",
+        "anlam": "beklenti, öngörü",
+        "soru": "We look forward to your lecture with eager _______.",
+        "secenekler": ["adoption", "admiration", "anticipation", "adjustment"],
+        "dogru_index": 2,
+        "ipucu": "Heyecanlı bekleyiş, beklenti."
+      },
+      {
+        "tip": "turkce",
+        "kelime": "allied",
+        "tur": "adjective (sıfat)",
+        "anlam": "müttefik; birbirine bağlı",
+        "soru": "‘allied’ kelimesinin Türkçe karşılığı aşağıdakilerden hangisidir?",
+        "secenekler": ["müttefik; birbirine bağlı", "şaşırtıcı, hayret verici", "dikkatsiz, ilgisiz", "evlat edinme"],
+        "dogru_index": 0,
+        "ipucu": "Örnek: The two emotions, loneliness and boredom, are closely allied."
+      },
+      {
+        "tip": "bosluk",
+        "kelime": "assure",
+        "tur": "verb (fiil)",
+        "anlam": "temin etmek; garanti vermek",
+        "soru": "We _______ you of our full support during the selling process.",
+        "secenekler": ["advertise", "assure", "accumulate", "assassinate"],
+        "dogru_index": 1,
+        "ipucu": "Birine güvence veya garanti vermek."
+      },
+      {
+        "tip": "turkce",
+        "kelime": "astonishing",
+        "tur": "adjective (sıfat)",
+        "anlam": "şaşırtıcı, hayret verici",
+        "soru": "‘astonishing’ kelimesinin Türkçe karşılığı aşağıdakilerden hangisidir?",
+        "secenekler": ["sakar, biçimsiz", "şaşırtıcı, hayret verici", "eski, antik", "alerjik"],
+        "dogru_index": 1,
+        "ipucu": "Örnek: It's astonishing to see how rude some people can be."
+      },
+      {
+        "tip": "bosluk",
+        "kelime": "captivate",
+        "tur": "verb (fiil)",
+        "anlam": "cezbetmek; tutsak etmek",
+        "soru": "The beautiful words of the poet _______ her and she loved it!",
+        "secenekler": ["cheated", "clapped", "captivated", "carried"],
+        "dogru_index": 2,
+        "ipucu": "Büyülemek, kendine hayran bırakmak."
+      },
+      {
+        "tip": "bosluk",
+        "kelime": "clarify",
+        "tur": "verb (fiil)",
+        "anlam": "açıklığa kavuşturmak",
+        "soru": "I'll be happy to _______ the points that are still unclear.",
+        "secenekler": ["charge", "cheat", "clarify", "cluster"],
+        "dogru_index": 2,
+        "ipucu": "Belirsiz olan noktaları netleştirmek."
+      },
+      {
+        "tip": "turkce",
+        "kelime": "cluster",
+        "tur": "noun / verb",
+        "anlam": "küme; kümelenmek",
+        "soru": "‘cluster’ kelimesinin Türkçe karşılığı aşağıdakilerden hangisidir?",
+        "secenekler": ["kıyı, sahil", "evrak çantası", "küme; kümelenmek", "vatandaş"],
+        "dogru_index": 2,
+        "ipucu": "Örnek: A cluster of excited young girls surrounded the singer."
+      },
+      {
+        "tip": "bosluk",
+        "kelime": "boastfully",
+        "tur": "adverb (zarf)",
+        "anlam": "övünerek, kendini överek",
+        "soru": "I _______ explained how we avoided getting ill last winter.",
+        "secenekler": ["aimlessly", "boastfully", "brilliantly", "carelessly"],
+        "dogru_index": 1,
+        "ipucu": "Böbürlenerek, kendini överek."
+      },
+      {
+        "tip": "turkce",
+        "kelime": "aimless",
+        "tur": "adjective (sıfat)",
+        "anlam": "amaçsız",
+        "soru": "‘aimless’ kelimesinin Türkçe karşılığı aşağıdakilerden hangisidir?",
+        "secenekler": ["amaçsız", "garanti vermek", "suçlamak", "alkışlamak"],
+        "dogru_index": 0,
+        "ipucu": "Örnek: These days, the ground state of most people is an aimless browsing of social media."
+      },
+      {
+        "tip": "bosluk",
+        "kelime": "awkward",
+        "tur": "adjective (sıfat)",
+        "anlam": "sakar; uygunsuz; biçimsiz",
+        "soru": "It was _______ of them to leave so soon.",
+        "secenekler": ["ancient", "allergic", "awkward", "aquatic"],
+        "dogru_index": 2,
+        "ipucu": "Tuhaf, yakışıksız, uygunsuz."
+      },
+      {
+        "tip": "turkce",
+        "kelime": "acceleration",
+        "tur": "noun (isim)",
+        "anlam": "ivme, hızlanma",
+        "soru": "‘acceleration’ kelimesinin Türkçe karşılığı aşağıdakilerden hangisidir?",
+        "secenekler": ["kürtaj", "ivme, hızlanma", "vekil, acenta", "suikast"],
+        "dogru_index": 1,
+        "ipucu": "Örnek: My son's progress has really accelerated at school."
+      },
+      {
+        "tip": "bosluk",
+        "kelime": "adoption",
+        "tur": "noun (isim)",
+        "anlam": "evlat edinme; benimseme",
+        "soru": "When will you and your wife apply for _______?",
+        "secenekler": ["adoption", "admiration", "agent", "button"],
+        "dogru_index": 0,
+        "ipucu": "Evlat edinme başvurusu."
+      },
+      {
+        "tip": "bosluk",
+        "kelime": "attitude",
+        "tur": "noun (isim)",
+        "anlam": "tavır, tutum",
+        "soru": "The government has taken a positive _______ towards the problems of the refugees.",
+        "secenekler": ["castle", "briefcase", "attitude", "coast"],
+        "dogru_index": 2,
+        "ipucu": "Bir konuya karşı takınılan tavır, yaklaşım."
+      }
+    ],
+    "Session 4 - Part 2 (C-D)": [
+      {
+        "tip": "bosluk",
+        "kelime": "coherently",
+        "tur": "adverb (zarf)",
+        "anlam": "tutarlı olarak",
+        "soru": "He couldn't express himself _______, and seemed quite confused.",
+        "secenekler": ["cowardly", "coherently", "collaboratively", "deadly"],
+        "dogru_index": 1,
+        "ipucu": "Mantıklı ve tutarlı bir biçimde."
+      },
+      {
+        "tip": "turkce",
+        "kelime": "collaboratively",
+        "tur": "adverb (zarf)",
+        "anlam": "işbirliği yaparak, işbirliği içinde",
+        "soru": "‘collaboratively’ kelimesinin Türkçe karşılığı aşağıdakilerden hangisidir?",
+        "secenekler": ["tartışmaya açık", "işbirliği yaparak, işbirliği içinde", "korkakça", "kırsal bölge"],
+        "dogru_index": 1,
+        "ipucu": "Örnek: Doctors need to be able to work collaboratively during operations."
+      },
+      {
+        "tip": "bosluk",
+        "kelime": "considerable",
+        "tur": "adjective (sıfat)",
+        "anlam": "epeyce, çok sayıda; önemli ölçüde",
+        "soru": "The pictures attracted _______ media attention.",
+        "secenekler": ["cowardly", "constant", "considerable", "comfortable"],
+        "dogru_index": 2,
+        "ipucu": "Kayda değer, önemli miktarda."
+      },
+      {
+        "tip": "bosluk",
+        "kelime": "controversial",
+        "tur": "adjective (sıfat)",
+        "anlam": "tartışmaya açık",
+        "soru": "Censorship is a highly _______ subject in our country.",
+        "secenekler": ["consistent", "controversial", "commercial", "cool"],
+        "dogru_index": 1,
+        "ipucu": "Üzerinde fikir ayrılığı bulunan, tartışmalı."
+      },
+      {
+        "tip": "turkce",
+        "kelime": "contamination",
+        "tur": "noun (isim)",
+        "anlam": "kirlenme; kirletilme",
+        "soru": "‘contamination’ kelimesinin Türkçe karşılığı aşağıdakilerden hangisidir?",
+        "secenekler": ["inşaat, yapı", "kirlenme; kirletilme", "çıkarsama, sonuç çıkarma", "gelenek, görenek"],
+        "dogru_index": 1,
+        "ipucu": "Örnek: He thought there must have been some sort of contamination in the lab."
+      },
+      {
+        "tip": "bosluk",
+        "kelime": "consistent",
+        "tur": "adjective (sıfat)",
+        "anlam": "tutarlı",
+        "soru": "His statements were _______ with the evidence.",
+        "secenekler": ["consistent", "deadly", "cowardly", "commercial"],
+        "dogru_index": 0,
+        "ipucu": "Birbiriyle uyumlu, çelişmeyen, tutarlı."
+      },
+      {
+        "tip": "turkce",
+        "kelime": "deduction",
+        "tur": "noun (isim)",
+        "anlam": "çıkarsama, sonuç çıkarma",
+        "soru": "‘deduction’ kelimesinin Türkçe karşılığı aşağıdakilerden hangisidir?",
+        "secenekler": ["çıkarsama, sonuç çıkarma", "yıkıcı, yok edici", "kavşak, dönüm noktası", "kır evi"],
+        "dogru_index": 0,
+        "ipucu": "Örnek: She arrived at a conclusion by logical deduction."
+      },
+      {
+        "tip": "bosluk",
+        "kelime": "devastating",
+        "tur": "adjective (sıfat)",
+        "anlam": "yıkıcı, yok edici",
+        "soru": "His decision has had _______ effects on our department.",
+        "secenekler": ["comfortable", "devastating", "consistent", "delicate"],
+        "dogru_index": 1,
+        "ipucu": "Çok ağır zarar veren, yıkıcı."
+      },
+      {
+        "tip": "turkce",
+        "kelime": "discard",
+        "tur": "verb (fiil)",
+        "anlam": "atmak, ıskartaya çıkarmak",
+        "soru": "‘discard’ kelimesinin Türkçe karşılığı aşağıdakilerden hangisidir?",
+        "secenekler": ["tebrik etmek", "ikna etmek", "atmak, ıskartaya çıkarmak", "kazmak"],
+        "dogru_index": 2,
+        "ipucu": "Örnek: The idea of buying a new house is now completely discarded."
+      },
+      {
+        "tip": "bosluk",
+        "kelime": "discrimination",
+        "tur": "noun (isim)",
+        "anlam": "ayrım, fark gözetme",
+        "soru": "The law prohibits _______ in hiring.",
+        "secenekler": ["cooperation", "coordination", "discrimination", "container"],
+        "dogru_index": 2,
+        "ipucu": "İşe alımda ayrımcılık."
+      },
+      {
+        "tip": "bosluk",
+        "kelime": "convince",
+        "tur": "verb (fiil)",
+        "anlam": "ikna etmek",
+        "soru": "She was _______ that something was wrong.",
+        "secenekler": ["collapsed", "convinced", "crushed", "dug"],
+        "dogru_index": 1,
+        "ipucu": "Bir şeyin doğruluğuna inanmak / ikna olmak."
+      },
+      {
+        "tip": "turkce",
+        "kelime": "despair",
+        "tur": "noun / verb",
+        "anlam": "umutsuzluk; umutsuzluğa kapılmak",
+        "soru": "‘despair’ kelimesinin Türkçe karşılığı aşağıdakilerden hangisidir?",
+        "secenekler": ["kader", "umutsuzluk; umutsuzluğa kapılmak", "anlaşmazlık, çatışma", "boyut, yön"],
+        "dogru_index": 1,
+        "ipucu": "Örnek: I was totally overcome with a feeling of despair."
+      },
+      {
+        "tip": "bosluk",
+        "kelime": "convert",
+        "tur": "verb (fiil)",
+        "anlam": "değiştirmek; dönüştürmek",
+        "soru": "The new system _______ kinetic energy into electricity as the train slows down.",
+        "secenekler": ["congratulates", "converts", "collapses", "describes"],
+        "dogru_index": 1,
+        "ipucu": "Bir enerji türünü başka bir türe dönüştürmek."
+      },
+      {
+        "tip": "turkce",
+        "kelime": "delicacy",
+        "tur": "noun (isim)",
+        "anlam": "incelik, zarafet; duyarlılık",
+        "soru": "‘delicacy’ kelimesinin Türkçe karşılığı aşağıdakilerden hangisidir?",
+        "secenekler": ["incelik, zarafet; duyarlılık", "akıntı, tahliye etmek", "çarpışma, kaza", "komisyon, kurul"],
+        "dogru_index": 0,
+        "ipucu": "Örnek: He handled the situation with extreme delicacy."
+      },
+      {
+        "tip": "bosluk",
+        "kelime": "conflict",
+        "tur": "noun (isim)",
+        "anlam": "anlaşmazlık; çatışma; çelişki",
+        "soru": "They hid their feelings to avoid _______.",
+        "secenekler": ["cottage", "curtain", "conflict", "diameter"],
+        "dogru_index": 2,
+        "ipucu": "Çatışma veya anlaşmazlıktan kaçınmak."
+      }
+    ],
+    "Session 4 - Part 3 (D-F)": [
+      {
+        "tip": "bosluk",
+        "kelime": "dispute",
+        "tur": "noun / verb",
+        "anlam": "anlaşmazlık; karşı çıkmak",
+        "soru": "No one would _______ that the national security laws need reforms.",
+        "secenekler": ["divert", "dispute", "excavate", "expel"],
+        "dogru_index": 1,
+        "ipucu": "İtiraz etmek, tartışmak, karşı çıkmak."
+      },
+      {
+        "tip": "turkce",
+        "kelime": "disruption",
+        "tur": "noun (isim)",
+        "anlam": "bozma, aksama, bozulma",
+        "soru": "‘disruption’ kelimesinin Türkçe karşılığı aşağıdakilerden hangisidir?",
+        "secenekler": ["bozma, aksama, bozulma", "imparatorluk", "parmak izi", "oyuncak bebek"],
+        "dogru_index": 0,
+        "ipucu": "Örnek: The city centre suffered some disruption due to a bomb scare."
+      },
+      {
+        "tip": "bosluk",
+        "kelime": "divert",
+        "tur": "verb (fiil)",
+        "anlam": "saptırmak, yön değiştirmek",
+        "soru": "Russia is eager to _______ some oil and gas from European markets.",
+        "secenekler": ["expire", "divert", "fortify", "fall"],
+        "dogru_index": 1,
+        "ipucu": "Başka bir yöne çevirmek, saptırmak."
+      },
+      {
+        "tip": "turkce",
+        "kelime": "drawback",
+        "tur": "noun (isim)",
+        "anlam": "eksiklik, sakınca",
+        "soru": "‘drawback’ kelimesinin Türkçe karşılığı aşağıdakilerden hangisidir?",
+        "secenekler": ["eksiklik, sakınca", "keşif gezisi", "makale, deneme", "ücret, harç"],
+        "dogru_index": 0,
+        "ipucu": "Örnek: One of the drawbacks of living with someone is to have to share a bathroom."
+      },
+      {
+        "tip": "bosluk",
+        "kelime": "dubious",
+        "tur": "adjective (sıfat)",
+        "anlam": "şüpheci, su götürür",
+        "soru": "It seems _______ that he has got so much money.",
+        "secenekler": ["elderly", "extensive", "dubious", "former"],
+        "dogru_index": 2,
+        "ipucu": "Kuşkulu, şüpheli."
+      },
+      {
+        "tip": "bosluk",
+        "kelime": "enhance",
+        "tur": "verb (fiil)",
+        "anlam": "geliştirmek; zenginleştirmek",
+        "soru": "This income helps us to maintain and _______ the environment of our islands.",
+        "secenekler": ["expel", "enhance", "expire", "frame"],
+        "dogru_index": 1,
+        "ipucu": "Kalitesini veya değerini artırmak, geliştirmek."
+      },
+      {
+        "tip": "turkce",
+        "kelime": "equivalent",
+        "tur": "adjective / noun",
+        "anlam": "denk, eşit; dengi, eşiti",
+        "soru": "‘equivalent’ kelimesinin Türkçe karşılığı aşağıdakilerden hangisidir?",
+        "secenekler": ["denk, eşit; dengi, eşiti", "yaşlı", "abartı", "önceki"],
+        "dogru_index": 0,
+        "ipucu": "Örnek: The equivalent of a month's rain fell in the region in the past 24 hours."
+      },
+      {
+        "tip": "bosluk",
+        "kelime": "excavate",
+        "tur": "verb (fiil)",
+        "anlam": "kazı yapmak",
+        "soru": "Human remains were found in the area where we were _______.",
+        "secenekler": ["expelling", "excavating", "expiring", "fascinating"],
+        "dogru_index": 1,
+        "ipucu": "Arkeolojik veya toprak kazısı yapmak."
+      },
+      {
+        "tip": "bosluk",
+        "kelime": "extensive",
+        "tur": "adjective (sıfat)",
+        "anlam": "yaygın, geniş, kapsamlı",
+        "soru": "Further _______ studies will be needed over a larger area to gather more data.",
+        "secenekler": ["former", "extensive", "elderly", "dummy"],
+        "dogru_index": 1,
+        "ipucu": "Geniş kapsamlı çalışmalar."
+      },
+      {
+        "tip": "turkce",
+        "kelime": "feasible",
+        "tur": "adjective (sıfat)",
+        "anlam": "uygulanabilir",
+        "soru": "‘feasible’ kelimesinin Türkçe karşılığı aşağıdakilerden hangisidir?",
+        "secenekler": ["uygulanabilir", "güçlü, etkileyici", "şüpheci", "açıkça, dobra dobra"],
+        "dogru_index": 0,
+        "ipucu": "Örnek: It is not feasible to reduce prices when our costs are increasing."
+      },
+      {
+        "tip": "bosluk",
+        "kelime": "fascinate",
+        "tur": "verb (fiil)",
+        "anlam": "büyülemek, hayran bırakmak",
+        "soru": "Our heritage continues to _______ people from around the world.",
+        "secenekler": ["fire", "fascinate", "force", "flow"],
+        "dogru_index": 1,
+        "ipucu": "İnsanları kendine hayran bırakmak."
+      },
+      {
+        "tip": "turkce",
+        "kelime": "foremost",
+        "tur": "adjective (sıfat)",
+        "anlam": "önde gelen, en önemli",
+        "soru": "‘foremost’ kelimesinin Türkçe karşılığı aşağıdakilerden hangisidir?",
+        "secenekler": ["önde gelen, en önemli", "görev", "güneş tutulması", "motor"],
+        "dogru_index": 0,
+        "ipucu": "Örnek: This political party puts education first and foremost."
+      },
+      {
+        "tip": "bosluk",
+        "kelime": "fortify",
+        "tur": "verb (fiil)",
+        "anlam": "güçlendirmek",
+        "soru": "These pills are used to _______ the body against infection.",
+        "secenekler": ["expel", "fortify", "fall", "edit"],
+        "dogru_index": 1,
+        "ipucu": "Vücudu enfeksiyona karşı güçlendirmek, takviye etmek."
+      },
+      {
+        "tip": "turkce",
+        "kelime": "frankly",
+        "tur": "adverb (zarf)",
+        "anlam": "açıkça, dobra dobra",
+        "soru": "‘frankly’ kelimesinin Türkçe karşılığı aşağıdakilerden hangisidir?",
+        "secenekler": ["açıkça, dobra dobra", "eşit bir şekilde", "enerjik bir şekilde", "kuruluş, vakıf"],
+        "dogru_index": 0,
+        "ipucu": "Örnek: You can speak to me frankly. I will not judge you."
+      },
+      {
+        "tip": "bosluk",
+        "kelime": "expel",
+        "tur": "verb (fiil)",
+        "anlam": "atmak, kovmak",
+        "soru": "The child was _______ from the school because of his poor performance.",
+        "secenekler": ["enhanced", "expelled", "edited", "forecast"],
+        "dogru_index": 1,
+        "ipucu": "Okuldan veya bir kurumdan atmak."
+      }
+    ],
+    "Session 4 - Part 4 (F-I)": [
+      {
+        "tip": "bosluk",
+        "kelime": "fundamental",
+        "tur": "adjective (sıfat)",
+        "anlam": "esas, temel",
+        "soru": "Ukrainian politicians say a _______ turning point has been reached in the conflict.",
+        "secenekler": ["furious", "fundamental", "herbal", "inconvenient"],
+        "dogru_index": 1,
+        "ipucu": "Temel, esas, köklü."
+      },
+      {
+        "tip": "turkce",
+        "kelime": "fruitfully",
+        "tur": "adverb (zarf)",
+        "anlam": "verimli bir şekilde",
+        "soru": "‘fruitfully’ kelimesinin Türkçe karşılığı aşağıdakilerden hangisidir?",
+        "secenekler": ["verimli bir şekilde", "dolaylı olarak", "şerefle", "tamamen"],
+        "dogru_index": 0,
+        "ipucu": "Örnek: Every cent must be spent wisely and fruitfully."
+      },
+      {
+        "tip": "bosluk",
+        "kelime": "hazardous",
+        "tur": "adjective (sıfat)",
+        "anlam": "tehlikeli, riskli",
+        "soru": "Heavy rainfall makes driving conditions _______.",
+        "secenekler": ["graceful", "hazardous", "imaginative", "industrious"],
+        "dogru_index": 1,
+        "ipucu": "Sürüş koşullarını tehlikeli ve riskli hale getirmek."
+      },
+      {
+        "tip": "bosluk",
+        "kelime": "hinder",
+        "tur": "verb (fiil)",
+        "anlam": "engel olmak",
+        "soru": "We don't want to say anything that could _______ the investigation.",
+        "secenekler": ["greet", "hibernate", "hinder", "hang"],
+        "dogru_index": 2,
+        "ipucu": "Soruşturmayı engellemek, aksatmak."
+      },
+      {
+        "tip": "turkce",
+        "kelime": "hibernate",
+        "tur": "verb (fiil)",
+        "anlam": "kış uykusuna yatmak",
+        "soru": "‘hibernate’ kelimesinin Türkçe karşılığı aşağıdakilerden hangisidir?",
+        "secenekler": ["kış uykusuna yatmak", "göç etmek", "bağışlamak", "karşılamak"],
+        "dogru_index": 0,
+        "ipucu": "Örnek: Bats hibernate during winter months."
+      },
+      {
+        "tip": "bosluk",
+        "kelime": "implement",
+        "tur": "verb (fiil)",
+        "anlam": "yerine getirmek, uygulamaya koymak",
+        "soru": "We hope the government will _______ the new law.",
+        "secenekler": ["immigrate", "implement", "induce", "hibernate"],
+        "dogru_index": 1,
+        "ipucu": "Yeni yasayı yürürlüğe koymak, uygulamak."
+      },
+      {
+        "tip": "turkce",
+        "kelime": "immense",
+        "tur": "adjective (sıfat)",
+        "anlam": "muazzam, harika",
+        "soru": "‘immense’ kelimesinin Türkçe karşılığı aşağıdakilerden hangisidir?",
+        "secenekler": ["muazzam, harika", "uygunsuz", "belirsiz", "aşağı, düşük"],
+        "dogru_index": 0,
+        "ipucu": "Örnek: She has an immense talent for football, more than any other player."
+      },
+      {
+        "tip": "bosluk",
+        "kelime": "induce",
+        "tur": "verb (fiil)",
+        "anlam": "ikna etmek; tetiklemek",
+        "soru": "I _______ my brother to take the job by giving him the salary he wanted.",
+        "secenekler": ["hibernated", "induced", "hung", "immigrated"],
+        "dogru_index": 1,
+        "ipucu": "Birini bir şey yapmaya ikna etmek, razı etmek."
+      },
+      {
+        "tip": "turkce",
+        "kelime": "industrious",
+        "tur": "adjective (sıfat)",
+        "anlam": "çalışkan",
+        "soru": "‘industrious’ kelimesinin Türkçe karşılığı aşağıdakilerden hangisidir?",
+        "secenekler": ["çalışkan", "kızgın", "bitkisel", "güvensiz"],
+        "dogru_index": 0,
+        "ipucu": "Örnek: The industrious young man finished his four-year degree in two years."
+      },
+      {
+        "tip": "bosluk",
+        "kelime": "inevitable",
+        "tur": "adjective (sıfat)",
+        "anlam": "kaçınılmaz",
+        "soru": "The changing of the seasons is an _______ aspect of the Earth's climate change.",
+        "secenekler": ["insecure", "inevitable", "inferior", "intimate"],
+        "dogru_index": 1,
+        "ipucu": "Önlenemez, kaçınılmaz."
+      },
+      {
+        "tip": "turkce",
+        "kelime": "ingenuity",
+        "tur": "noun (isim)",
+        "anlam": "beceri; pratik zeka",
+        "soru": "‘ingenuity’ kelimesinin Türkçe karşılığı aşağıdakilerden hangisidir?",
+        "secenekler": ["beceri; pratik zeka", "masumiyet", "balayı", "rehine"],
+        "dogru_index": 0,
+        "ipucu": "Örnek: The wise hunter had the ingenuity to survive in the forest for three days."
+      },
+      {
+        "tip": "bosluk",
+        "kelime": "invaluable",
+        "tur": "adjective (sıfat)",
+        "anlam": "çok değerli, paha biçilemez",
+        "soru": "Her experience has been _______ in our work on the project.",
+        "secenekler": ["inconvenient", "indefinite", "invaluable", "inferior"],
+        "dogru_index": 2,
+        "ipucu": "Değeri ölçülemeyecek kadar kıymetli."
+      },
+      {
+        "tip": "turkce",
+        "kelime": "intruder",
+        "tur": "noun (isim)",
+        "anlam": "izinsiz veya zorla giren kimse",
+        "soru": "‘intruder’ kelimesinin Türkçe karşılığı aşağıdakilerden hangisidir?",
+        "secenekler": ["izinsiz veya zorla giren kimse", "değerli taş", "edebi tür", "çekiç"],
+        "dogru_index": 0,
+        "ipucu": "Örnek: The dogs barked furiously at the intruder."
+      },
+      {
+        "tip": "bosluk",
+        "kelime": "in advance",
+        "tur": "prepositional phrase",
+        "anlam": "önceden; peşin",
+        "soru": "You need to book weeks _______.",
+        "secenekler": ["indirectly", "in advance", "fruitfully", "honourably"],
+        "dogru_index": 1,
+        "ipucu": "Haftalar öncesinden rezervasyon yapmak."
+      },
+      {
+        "tip": "turkce",
+        "kelime": "inferior",
+        "tur": "adjective (sıfat)",
+        "anlam": "aşağı, düşük",
+        "soru": "‘inferior’ kelimesinin Türkçe karşılığı aşağıdakilerden hangisidir?",
+        "secenekler": ["aşağı, düşük", "yaratıcı", "samimi, yakın", "yoğun, aşırı"],
+        "dogru_index": 0,
+        "ipucu": "Örnek: In some cultures, women are seen as being inferior to men."
+      }
+    ]
+  }
+}

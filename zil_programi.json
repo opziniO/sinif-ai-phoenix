@@ -1,0 +1,25 @@
+{
+  "dersler": [
+    { "ad": "1. Ders", "kod": "DERS_1", "baslangic": "08:15", "bitis": "08:55" },
+    { "ad": "2. Ders", "kod": "DERS_2", "baslangic": "09:05", "bitis": "09:45" },
+    { "ad": "3. Ders", "kod": "DERS_3", "baslangic": "09:55", "bitis": "10:35" },
+    { "ad": "4. Ders", "kod": "DERS_4", "baslangic": "10:45", "bitis": "11:25" },
+    { "ad": "5. Ders", "kod": "DERS_5", "baslangic": "11:35", "bitis": "12:15" },
+    { "ad": "6. Ders", "kod": "DERS_6", "baslangic": "13:30", "bitis": "14:10" },
+    { "ad": "7. Ders", "kod": "DERS_7", "baslangic": "14:20", "bitis": "15:00" },
+    { "ad": "8. Ders", "kod": "DERS_8", "baslangic": "15:10", "bitis": "15:50" }
+  ],
+  "teneffus_baslangiclari": [
+    "08:55",
+    "09:45",
+    "10:35",
+    "11:25",
+    "14:10",
+    "15:00"
+  ],
+  "ogle_arasi_baslangic": "12:15",
+  "ogle_arasi_bitis": "13:30",
+  "okul_cikis": "15:50",
+  "ogle_arasi_tam_kapat": false,
+  "bos_sinif_bekleme_sn": 180
+}
