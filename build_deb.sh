@@ -22,6 +22,33 @@ sed -i 's/let p = ui\.painter();/let p = ui.painter().clone();/g' src/bin/*.rs
 sed -i 's/self\.zil\.gunluk_program\.get(&gun) {/self.zil.gunluk_program.get(\&gun).cloned() {/g' src/bin/sinif_ai_phoenix.rs
 
 # 2. nesil Intel i3 (Sandy Bridge) uyumu: AVX2 / AES-NI kapali
+for F in src/bin/sinif_ai_phoenix.rs src/bin/kelime_oyunu.rs; do
+  if grep -q '\.convex_polygon(' "$F" && ! grep -q '__PhoenixPainterExt' "$F"; then
+    cat << 'EOF_PATCH' >> "$F"
+
+#[allow(dead_code)]
+trait __PhoenixPainterExt {
+    fn convex_polygon(
+        &self,
+        points: Vec<eframe::egui::Pos2>,
+        fill: eframe::egui::Color32,
+        stroke: eframe::egui::Stroke,
+    );
+}
+
+impl __PhoenixPainterExt for eframe::egui::Painter {
+    fn convex_polygon(
+        &self,
+        points: Vec<eframe::egui::Pos2>,
+        fill: eframe::egui::Color32,
+        stroke: eframe::egui::Stroke,
+    ) {
+        self.add(eframe::egui::Shape::convex_polygon(points, fill, stroke));
+    }
+}
+EOF_PATCH
+  fi
+done
 export RUSTFLAGS="-C target-cpu=x86-64"
 cargo build --release
 
