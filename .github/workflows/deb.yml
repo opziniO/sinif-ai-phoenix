@@ -1,0 +1,41 @@
+name: Build Pardus DEB
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-deb:
+    runs-on: ubuntu-latest
+    container: debian:bookworm
+
+    steps:
+      - name: Sistem araclarini kur
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends \
+            ca-certificates curl git build-essential pkg-config dpkg-dev \
+            libopencv-dev libasound2-dev libx11-dev libxcb1-dev \
+            libgl1-mesa-dev libxkbcommon-dev
+
+      - name: Depoyu cek
+        uses: actions/checkout@v4
+
+      - name: Rust kur
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+
+      - name: Derle ve DEB uret
+        run: |
+          . "$HOME/.cargo/env" 2>/dev/null || true
+          sed -i 's/\r$//' build_deb.sh
+          chmod +x build_deb.sh
+          bash build_deb.sh
+
+      - name: DEB dosyasini indirilebilir yap
+        uses: actions/upload-artifact@v4
+        with:
+          name: sinif-ai-phoenix-deb
+          path: sinif-ai-phoenix_*.deb
