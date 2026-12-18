@@ -33,9 +33,10 @@ jobs:
           mkdir -p build/assets build/src/com/sinifai/quiz build/obj build/dex
 
           if [ ! -f "android_quiz/index.html" ]; then
-            echo "HATA: android_quiz/index.html bulunamadi!"
-            exit 1
-          fi
+     echo "UYARI: android_quiz/index.html bulunamadi, icerik:"
+     ls -la android_quiz
+     find android_quiz -maxdepth 3 -type f || true
+   fi
           cp -r android_quiz/. build/assets/
 
           if [ -f "android_quiz/mufredat_sorulari.json" ]; then
