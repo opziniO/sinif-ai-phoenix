@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "712061929508",
+    "project_id": "sinif-ai",
+    "storage_bucket": "sinif-ai.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:712061929508:android:4a3c59c11300c67c7df0b1",
+        "android_client_info": {
+          "package_name": "com.sinifai.quiz"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "712061929508-nt473ca1hppr26c46li9ilisc5s1ir7t.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.sinifai.quiz",
+            "certificate_hash": "584cb43072fe9437270e7b9d25bab7daec20463a"
+          }
+        },
+        {
+          "client_id": "712061929508-s5te10lgggge4ifvelnrsld0iicee5v8.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCZyIKqlxDvxOb_2d_cYWoaDHs1roOaHiM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "712061929508-s5te10lgggge4ifvelnrsld0iicee5v8.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
