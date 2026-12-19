@@ -1,0 +1,343 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [ main, master ]
+    paths:
+      - 'android_quiz/**'
+      - 'mufredat_sorulari.json'
+      - '.github/workflows/android_apk.yml'
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+
+      - name: Java 17 kur
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: APK derle
+        run: |
+          set -e
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          BT=$(ls -d "$SDK/build-tools/"* | sort -V | tail -n 1)
+          PLAT=$(ls -d "$SDK/platforms/android-"* | sort -V | tail -n 1)
+          echo "SDK: $SDK | BuildTools: $BT | Platform: $PLAT"
+
+          mkdir -p \
+            build/assets \
+            build/res/mipmap-mdpi \
+            build/res/mipmap-hdpi \
+            build/res/mipmap-xhdpi \
+            build/res/mipmap-xxhdpi \
+            build/res/mipmap-xxxhdpi \
+            build/src/com/sinifai/quiz \
+            build/obj \
+            build/dex
+
+          if [ ! -f "android_quiz/index.html" ]; then
+            echo "HATA: android_quiz/index.html bulunamadi!"
+            ls -la android_quiz || true
+            find android_quiz -maxdepth 3 -type f || true
+            exit 1
+          fi
+          cp -r android_quiz/. build/assets/
+          ls -la build/assets/index.html
+
+          ICON_SRC=""
+          for candidate in \
+            "android_quiz/assets/icon.png" \
+            "android_quiz/icon.png" \
+            "android_quiz/logo.png" \
+            "assets/icon.png" \
+            "assets/logo.png"
+          do
+            if [ -f "$candidate" ]; then
+              ICON_SRC="$candidate"
+              break
+            fi
+          done
+
+          ICON_ATTR=""
+          if [ -n "$ICON_SRC" ]; then
+            echo "ICON_SRC: $ICON_SRC"
+            for d in build/res/mipmap-*; do
+              cp "$ICON_SRC" "$d/ic_launcher.png"
+            done
+            ICON_ATTR='android:icon="@mipmap/ic_launcher"'
+          else
+            echo "UYARI: Logo bulunamadi, varsayilan ikon kullanilacak."
+          fi
+
+          if [ -f "android_quiz/mufredat_sorulari.json" ]; then
+            JSON_FILE="android_quiz/mufredat_sorulari.json"
+          elif [ -f "mufredat_sorulari.json" ]; then
+            JSON_FILE="mufredat_sorulari.json"
+          else
+            JSON_FILE=""
+          fi
+
+          if [ -n "$JSON_FILE" ]; then
+            { printf 'window.MUFREDAT_SORULARI = '; cat "$JSON_FILE"; printf ';\n'; } > build/assets/questions_data.js
+          fi
+
+          cat <<EOF > build/AndroidManifest.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android"
+              package="com.sinifai.quiz"
+              android:versionCode="4"
+              android:versionName="3.13.0">
+              <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="34" />
+              <uses-permission android:name="android.permission.INTERNET" />
+              <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+              <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+              <application
+                  android:label="Sınıf AI Quiz"
+                  $ICON_ATTR
+                  android:usesCleartextTraffic="true"
+                  android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
+                  <activity
+                      android:name=".MainActivity"
+                      android:exported="true"
+                      android:launchMode="singleTop"
+                      android:configChanges="orientation|screenSize|keyboardHidden">
+                      <intent-filter>
+                          <action android:name="android.intent.action.MAIN" />
+                          <category android:name="android.intent.category.LAUNCHER" />
+                      </intent-filter>
+                      <intent-filter>
+                          <action android:name="android.intent.action.VIEW" />
+                          <category android:name="android.intent.category.DEFAULT" />
+                          <category android:name="android.intent.category.BROWSABLE" />
+                          <data android:scheme="sinifai" android:host="auth" />
+                      </intent-filter>
+                  </activity>
+              </application>
+          </manifest>
+          EOF
+
+          cat <<'EOF' > build/src/com/sinifai/quiz/MainActivity.java
+          package com.sinifai.quiz;
+
+          import android.app.Activity;
+          import android.app.DownloadManager;
+          import android.content.Context;
+          import android.content.Intent;
+          import android.net.Uri;
+          import android.os.Bundle;
+          import android.os.Environment;
+          import android.view.KeyEvent;
+          import android.webkit.CookieManager;
+          import android.webkit.JavascriptInterface;
+          import android.webkit.WebChromeClient;
+          import android.webkit.WebResourceError;
+          import android.webkit.WebResourceRequest;
+          import android.webkit.WebSettings;
+          import android.webkit.WebView;
+          import android.webkit.WebViewClient;
+
+          public class MainActivity extends Activity {
+              private WebView webView;
+              private static final int APP_VERSION_CODE = 4;
+              private static final String APP_VERSION_NAME = "3.13.0";
+
+              @Override
+              protected void onCreate(Bundle savedInstanceState) {
+                  super.onCreate(savedInstanceState);
+                  webView = new WebView(this);
+                  WebSettings settings = webView.getSettings();
+                  settings.setJavaScriptEnabled(true);
+                  settings.setDomStorageEnabled(true);
+                  settings.setAllowFileAccess(true);
+                  settings.setAllowFileAccessFromFileURLs(true);
+                  settings.setAllowUniversalAccessFromFileURLs(true);
+                  settings.setDatabaseEnabled(true);
+                  settings.setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW);
+                  settings.setCacheMode(WebSettings.LOAD_DEFAULT);
+
+                  CookieManager.getInstance().setAcceptCookie(true);
+                  CookieManager.getInstance().setAcceptThirdPartyCookies(webView, true);
+
+                  webView.addJavascriptInterface(new AndroidAppBridge(), "AndroidApp");
+
+                  webView.setWebViewClient(new WebViewClient() {
+                      @Override
+                      public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                          Uri uri = request.getUrl();
+                          String scheme = uri.getScheme();
+                          if ("file".equals(scheme) || "about".equals(scheme)) {
+                              return false;
+                          }
+                          if ("sinifai".equals(scheme)) {
+                              handleAuthRedirect(uri);
+                              return true;
+                          }
+                          view.loadUrl(uri.toString());
+                          return true;
+                      }
+
+                      @Override
+                      public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
+                          if (request != null && request.isForMainFrame()) {
+                              String msg = "Baglanti hatasi: " + error.getDescription();
+                              view.loadDataWithBaseURL(
+                                  null,
+                                  "<pre style='color:#fff;background:#111;padding:16px'>" + msg + "</pre>",
+                                  "text/html",
+                                  "utf-8",
+                                  null
+                              );
+                          }
+                      }
+                  });
+                  webView.setWebChromeClient(new WebChromeClient());
+                  webView.loadUrl("file:///android_asset/index.html");
+                  setContentView(webView);
+                  handleAuthRedirect(getIntent() != null ? getIntent().getData() : null);
+              }
+
+              @Override
+              protected void onNewIntent(Intent intent) {
+                  super.onNewIntent(intent);
+                  setIntent(intent);
+                  if (intent != null) {
+                      handleAuthRedirect(intent.getData());
+                  }
+              }
+
+              private void handleAuthRedirect(Uri uri) {
+                  if (uri == null || !"sinifai".equals(uri.getScheme())) return;
+                  String fragment = uri.getFragment();
+                  String idToken = null;
+                  if (fragment != null) {
+                      for (String part : fragment.split("&")) {
+                          if (part.startsWith("id_token=")) {
+                              idToken = Uri.decode(part.substring("id_token=".length()));
+                              break;
+                          }
+                      }
+                  }
+                  if (idToken == null) {
+                      idToken = uri.getQueryParameter("id_token");
+                  }
+                  if (idToken != null && webView != null) {
+                      final String safeToken = idToken.replace("'", "\\'");
+                      webView.post(() -> webView.evaluateJavascript(
+                          "window.onGoogleAuthToken && window.onGoogleAuthToken('" + safeToken + "');",
+                          null
+                      ));
+                  }
+              }
+
+              private class AndroidAppBridge {
+                  @JavascriptInterface
+                  public int getVersionCode() {
+                      return APP_VERSION_CODE;
+                  }
+
+                  @JavascriptInterface
+                  public String getVersionName() {
+                      return APP_VERSION_NAME;
+                  }
+
+                  @JavascriptInterface
+                  public void openExternalUrl(String url) {
+                      try {
+                          Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+                          intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                          startActivity(intent);
+                      } catch (Exception ignored) {}
+                  }
+
+                  @JavascriptInterface
+                  public void startGoogleLogin(String authUrl) {
+                      openExternalUrl(authUrl);
+                  }
+
+                  @JavascriptInterface
+                  public void downloadAndInstallApk(String apkUrl) {
+                      try {
+                          DownloadManager.Request req = new DownloadManager.Request(Uri.parse(apkUrl));
+                          req.setTitle("Sınıf AI Quiz Güncelleme");
+                          req.setDescription("Yeni APK indiriliyor...");
+                          req.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
+                          req.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, "sinif-ai-quiz-latest.apk");
+                          DownloadManager dm = (DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE);
+                          if (dm != null) {
+                              dm.enqueue(req);
+                          }
+                      } catch (Exception e) {
+                          openExternalUrl(apkUrl);
+                      }
+                  }
+              }
+
+              @Override
+              public boolean onKeyDown(int keyCode, KeyEvent event) {
+                  if (keyCode == KeyEvent.KEYCODE_BACK && webView.canGoBack()) {
+                      webView.goBack();
+                      return true;
+                  }
+                  return super.onKeyDown(keyCode, event);
+              }
+          }
+          EOF
+
+          RES_ARGS=""
+          if [ -n "$ICON_SRC" ]; then
+            "$BT/aapt2" compile --dir build/res -o build/res.zip
+            RES_ARGS="-R build/res.zip"
+          fi
+
+          "$BT/aapt2" link \
+            -I "$PLAT/android.jar" \
+            $RES_ARGS \
+            --manifest build/AndroidManifest.xml \
+            -A build/assets \
+            -o build/unsigned.apk \
+            --auto-add-overlay
+
+          javac -source 1.8 -target 1.8 \
+            -classpath "$PLAT/android.jar" \
+            -d build/obj \
+            build/src/com/sinifai/quiz/MainActivity.java
+
+          "$BT/d8" \
+            --min-api 24 \
+            --lib "$PLAT/android.jar" \
+            --output build/dex \
+            $(find build/obj -name '*.class')
+
+          (cd build/dex && zip -q -u ../unsigned.apk classes.dex)
+
+          "$BT/zipalign" -f 4 build/unsigned.apk build/aligned.apk
+
+          keytool -genkeypair \
+            -keystore build/debug.keystore \
+            -storepass android -alias androiddebugkey -keypass android \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=SinifAI,O=TUBITAK,C=TR"
+
+          "$BT/apksigner" sign \
+            --ks build/debug.keystore \
+            --ks-pass pass:android \
+            --key-pass pass:android \
+            --out sinif-ai-quiz-3.13.0.apk \
+            build/aligned.apk
+
+          keytool -list -v \
+            -keystore build/debug.keystore \
+            -storepass android \
+            -alias androiddebugkey | grep -E "SHA1:|SHA256:" || true
+
+      - name: APK dosyasını yükle
+        uses: actions/upload-artifact@v4
+        with:
+          name: sinif-ai-quiz-3.13.0
+          path: sinif-ai-quiz-3.13.0.apk
