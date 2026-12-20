@@ -1,5 +1,8 @@
 {
-  "version": "1.0.1",
+  "version": "3.13.0",
+  "versionCode": 4,
+  "versionName": "3.13.0",
   "updatedAt": "2026-12-20",
+  "apkUrl": "https://github.com/opziniO/sinif-ai-phoenix/releases/latest/download/sinif-ai-quiz-3.13.0.apk",
   "notes": "iPhone PWA desteği, doğum tarihi girişi, Google giriş ve güncelleme kontrolü."
 }
