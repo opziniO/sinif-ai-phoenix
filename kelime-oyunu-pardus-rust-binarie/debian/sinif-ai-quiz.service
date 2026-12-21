@@ -1,0 +1,14 @@
+[Unit]
+Description=Sinif AI Quiz
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/sinif-ai-quiz
+Environment=QUIZ_DB_PATH=/var/lib/sinif-ai-quiz/sinif_quiz.sqlite
+Environment=QUIZ_STATIC_DIR=/usr/share/sinif-ai-quiz/static
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
