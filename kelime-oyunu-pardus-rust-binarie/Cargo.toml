@@ -10,3 +10,17 @@ serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 rusqlite = { version = "0.32", features = ["bundled"] }
 tower-http = { version = "0.5", features = ["fs", "cors"] }
+[package.metadata.deb]
+maintainer = "AKIF <->"
+copyright = "2026, AKIF"
+license-file = ["LICENSE", "0"] # Dosya yoksa bu satırı silebilirsin
+depends = "$auto"
+section = "education"
+priority = "optional"
+assets = [
+    ["target/release/sinif-ai-quiz", "usr/bin/", "755"],
+    ["static/*", "usr/share/sinif-ai-quiz/static/", "644"],
+    ["static/assets/*", "usr/share/sinif-ai-quiz/static/assets/", "644"],
+    ["debian/sinif-ai-quiz.service", "lib/systemd/system/", "644"],
+]
+maintainer-scripts = "debian/"
