@@ -1,0 +1,6 @@
+#!/bin/sh
+set -e
+mkdir -p /var/lib/sinif-ai-quiz
+systemctl daemon-reload
+systemctl enable --now sinif-ai-quiz.service || true
+exit 0
