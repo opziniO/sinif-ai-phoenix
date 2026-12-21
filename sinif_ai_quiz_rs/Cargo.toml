@@ -1,0 +1,19 @@
+[package]
+name = "sinif-ai-quiz"
+version = "3.13.0"
+edition = "2021"
+description = "Sınıf AI Quiz — Saf Rust (eframe/egui) İngilizce Kelime & FACEIT Elo Uygulaması"
+
+[dependencies]
+eframe = "0.29"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rand = "0.8"
+ureq = { version = "2", features = ["json"] }
+image = { version = "0.25", default-features = false, features = ["png"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
