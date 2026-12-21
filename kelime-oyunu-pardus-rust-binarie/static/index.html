@@ -1,0 +1,173 @@
+use axum::{
+    extract::{Path, State},
+    http::StatusCode,
+    response::IntoResponse,
+    routing::{get, post},
+    Json, Router,
+};
+use rusqlite::{params, Connection};
+use serde::{Deserialize, Serialize};
+use std::{
+    net::SocketAddr,
+    sync::{Arc, Mutex},
+};
+use tower_http::{cors::CorsLayer, services::ServeDir};
+
+#[derive(Clone)]
+struct AppState {
+    db: Arc<Mutex<Connection>>,
+}
+
+#[derive(Serialize, Deserialize, Clone)]
+struct LeaderboardEntry {
+    uid: String,
+    name: String,
+    elo: i32,
+    badge: String,
+}
+
+#[derive(Serialize)]
+struct ApiResponse<T> {
+    ok: bool,
+    data: T,
+}
+
+#[tokio::main]
+async fn main() {
+    let conn = Connection::open("sinif_quiz.sqlite").expect("SQLite açılamadı");
+    conn.execute_batch(
+        "
+        CREATE TABLE IF NOT EXISTS leaderboard (
+            uid TEXT PRIMARY KEY,
+            name TEXT NOT NULL,
+            elo INTEGER NOT NULL,
+            badge TEXT NOT NULL DEFAULT 'y2026',
+            updated_at INTEGER NOT NULL DEFAULT (strftime('%s','now'))
+        );
+        CREATE TABLE IF NOT EXISTS custom_questions (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            payload TEXT NOT NULL
+        );
+        ",
+    )
+    .expect("Tablolar oluşturulamadı");
+
+    let state = AppState {
+        db: Arc::new(Mutex::new(conn)),
+    };
+
+    let serve_static = ServeDir::new("static").append_index_html_on_directories(true);
+
+    let app = Router::new()
+        .route("/api/health", get(health))
+        .route("/api/leaderboard", get(get_leaderboard).post(upsert_leaderboard))
+        .route("/api/leaderboard/:uid", axum::routing::delete(delete_entry))
+        .route("/api/questions", get(get_questions).post(add_question))
+        .fallback_service(serve_static)
+        .layer(CorsLayer::permissive())
+        .with_state(state);
+
+    let addr = SocketAddr::from(([0, 0, 0, 0], 8080));
+    println!("Sınıf AI Quiz (Pardus + Rust) çalışıyor: http://{addr}");
+
+    let listener = tokio::net::TcpListener::bind(addr).await.unwrap();
+    axum::serve(listener, app).await.unwrap();
+}
+
+async fn health() -> impl IntoResponse {
+    Json(serde_json::json!({ "status": "ok", "platform": "pardus-rust" }))
+}
+
+async fn get_leaderboard(State(state): State<AppState>) -> impl IntoResponse {
+    let conn = state.db.lock().unwrap();
+    let mut stmt = conn
+        .prepare("SELECT uid, name, elo, badge FROM leaderboard ORDER BY elo DESC LIMIT 50")
+        .unwrap();
+
+    let rows = stmt
+        .query_map([], |row| {
+            Ok(LeaderboardEntry {
+                uid: row.get(0)?,
+                name: row.get(1)?,
+                elo: row.get(2)?,
+                badge: row.get(3)?,
+            })
+        })
+        .unwrap();
+
+    let entries: Vec<LeaderboardEntry> = rows.filter_map(Result::ok).collect();
+    (StatusCode::OK, Json(ApiResponse { ok: true, data: entries }))
+}
+
+async fn upsert_leaderboard(
+    State(state): State<AppState>,
+    Json(mut entry): Json<LeaderboardEntry>,
+) -> impl IntoResponse {
+    entry.name = entry.name.trim().to_uppercase();
+    if entry.uid.trim().is_empty() || entry.name.is_empty() {
+        return (
+            StatusCode::BAD_REQUEST,
+            Json(serde_json::json!({ "ok": false, "error": "uid ve name zorunlu" })),
+        )
+            .into_response();
+    }
+    entry.elo = entry.elo.clamp(0, 6000);
+
+    let conn = state.db.lock().unwrap();
+    conn.execute(
+        "
+        INSERT INTO leaderboard (uid, name, elo, badge, updated_at)
+        VALUES (?1, ?2, ?3, ?4, strftime('%s','now'))
+        ON CONFLICT(uid) DO UPDATE SET
+            name = excluded.name,
+            elo = excluded.elo,
+            badge = excluded.badge,
+            updated_at = strftime('%s','now')
+        ",
+        params![entry.uid, entry.name, entry.elo, entry.badge],
+    )
+    .unwrap();
+
+    (StatusCode::OK, Json(ApiResponse { ok: true, data: entry })).into_response()
+}
+
+async fn delete_entry(
+    State(state): State<AppState>,
+    Path(uid): Path<String>,
+) -> impl IntoResponse {
+    let conn = state.db.lock().unwrap();
+    conn.execute("DELETE FROM leaderboard WHERE uid = ?1", params![uid])
+        .unwrap();
+    (StatusCode::OK, Json(serde_json::json!({ "ok": true })))
+}
+
+async fn get_questions(State(state): State<AppState>) -> impl IntoResponse {
+    let conn = state.db.lock().unwrap();
+    let mut stmt = conn
+        .prepare("SELECT payload FROM custom_questions ORDER BY id DESC")
+        .unwrap();
+    let items: Vec<serde_json::Value> = stmt
+        .query_map([], |row| {
+            let raw: String = row.get(0)?;
+            Ok(serde_json::from_str::<serde_json::Value>(&raw).unwrap_or(serde_json::json!({})))
+        })
+        .unwrap()
+        .filter_map(Result::ok)
+        .collect();
+
+    (StatusCode::OK, Json(ApiResponse { ok: true, data: items }))
+}
+
+async fn add_question(
+    State(state): State<AppState>,
+    Json(payload): Json<serde_json::Value>,
+) -> impl IntoResponse {
+    let raw = serde_json::to_string(&payload).unwrap();
+    let conn = state.db.lock().unwrap();
+    conn.execute(
+        "INSERT INTO custom_questions (payload) VALUES (?1)",
+        params![raw],
+    )
+    .unwrap();
+    (StatusCode::CREATED, Json(serde_json::json!({ "ok": true })))
+}
