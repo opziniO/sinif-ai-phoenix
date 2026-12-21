@@ -20,7 +20,6 @@ priority = "optional"
 assets = [
     ["target/release/sinif-ai-quiz", "usr/bin/", "755"],
     ["static/*", "usr/share/sinif-ai-quiz/static/", "644"],
-    ["static/assets/*", "usr/share/sinif-ai-quiz/static/assets/", "644"],
     ["debian/sinif-ai-quiz.service", "lib/systemd/system/", "644"],
 ]
 maintainer-scripts = "debian/"
